@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from quadrature import rectangle_method, trapezoid_method, simpson_method
 from test_functions import get_test_function
-
+from scipy import integrate
 
 def find_first_satisfying_n(f, a, b, method, n_values, true_value, epsilon):
     """
@@ -137,6 +137,22 @@ def main():
         func_1_info[0], func_1_info[1][0], func_1_info[1][1], func_1_info[2],
         func_name=r'$f(x) = e^{-x} \sin(2\pi x)$ on $[0, 2]$',
         save_path='graphs/enhanced_convergence_task1.png'
+    )
+
+    # Test 2: ln function, which is very big around zero
+    func_2_info = get_test_function(2)
+    plot_convergence(
+        func_2_info[0], func_2_info[1][0], func_2_info[1][1], func_2_info[2],
+        func_name=r'$f(x) = ln(x)$ on $[0, 1]$',
+        save_path='graphs/enhanced_convergence_task2.png'
+    )
+
+    # Test 3: Highly oscillatory function
+    func_3_info = get_test_function(3)
+    plot_convergence(
+        func_3_info[0], func_3_info[1][0], func_3_info[1][1], func_3_info[2],
+        func_name=r'$f(x) = e^{4x} \sin(40\pi x)$ on $[0, 1]$',
+        save_path='graphs/enhanced_convergence_task3.png'
     )
     
 
